@@ -1,5 +1,11 @@
 # pti093 — Agent instructions
 
+## Production app version
+
+Update the version in the footer of the root `index.html` on every app release.
+Use `Final-vMAJOR.MINOR-YYYYMMDD` with the release date in Vietnam time.
+For a small update, increment MINOR. For a major update, increment MAJOR and reset MINOR to 0.
+
 ## Use Graphify when the task needs dependency context
 
 These instructions apply to Ghép ảnh 093. Do not wait for the user to name Graphify.
