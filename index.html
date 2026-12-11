@@ -399,8 +399,10 @@ body:not(.classic-ui) .appFooter{grid-column:1/-1;margin:0;padding:8px;color:#61
 <style id="pdfDraftStyles">
 #pdfDraftDialog{width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;overflow:auto;color:#17221d}
 #pdfDraftDialog::backdrop{background:rgba(14,34,25,.48)}
-#pdfDraftDialog .localSaveHead{padding:18px 20px 8px}
-#pdfDraftDialog .localSaveBody{padding:4px 20px 14px;line-height:1.55}
+#pdfDraftDialog .localSaveHead{display:flex;align-items:center;gap:10px;padding:14px 20px}
+#pdfDraftDialog .localSaveIcon{flex:none;width:32px;height:32px;margin:0;border-radius:9px;font-size:17px}
+#pdfDraftDialog .localSaveTitle{font-size:16px;line-height:1.25}
+#pdfDraftDialog .localSaveBody{padding:11px 20px 14px;line-height:1.55}
 #pdfDraftDialog p{margin:0}
 #pdfDraftDialog .pdfDraftHint{margin-top:8px;color:#52615a;font-size:.875rem}
 #pdfDraftDialog .localSaveActions{padding:12px 20px 16px;border-top:1px solid #edf3ef}
