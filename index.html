@@ -512,7 +512,7 @@ body:not(.classic-ui) .appFooter{grid-column:1/-1;margin:0;padding:8px;color:#61
     </div>
   </form>
 </dialog>
-<div class="appFooter">The product was developed by the SOS 093 team - 10/2026<br><span class="version-footer">Final-v1.2-20261211</span></div>
+<div class="appFooter">The product was developed by the SOS 093 team - 10/2026<br><span class="version-footer">Final-v1.3-20261217</span></div>
 </div>
 <script src="./modules/caption-tools-093/caption-tools-core.js"></script>
 <style id="caption-tools-polish">
@@ -1086,7 +1086,7 @@ function choosePdfExportMode(){
 async function saveDraftBeforePdf(){
   const pageDefs=state.pageDefs;
   const imageCount=pageDefs.reduce((count,page)=>count+page.pageItems.length,0);
-  if(imageCount<30)return;
+  if(imageCount<=50)return;
 
   const dialog=$('pdfDraftDialog');
   const hasSearchKey=$('bks').value.trim()||$('hoso').value.trim();
