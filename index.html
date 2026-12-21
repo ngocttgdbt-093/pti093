@@ -512,7 +512,7 @@ body:not(.classic-ui) .appFooter{grid-column:1/-1;margin:0;padding:8px;color:#61
     </div>
   </form>
 </dialog>
-<div class="appFooter">The product was developed by the SOS 093 team - 10/2026<br><span class="version-footer">Final-v1.3-20261217</span></div>
+<div class="appFooter">The product was developed by the SOS 093 team - 10/2026<br><span class="version-footer">Final-v1.4-20261221</span></div>
 </div>
 <script src="./modules/caption-tools-093/caption-tools-core.js"></script>
 <style id="caption-tools-polish">
@@ -850,13 +850,12 @@ document.querySelectorAll('#orient .opt').forEach(b=>b.onclick=()=>{state.orient
 // V39: render bố cục ngay sau khi tạo các nút lựa chọn, không phụ thuộc render() hoặc khôi phục bản nháp.
 // Nhờ đó vừa mở trang đã thấy đúng 6 ảnh A4 dọc (2 × 3), không cần bấm lại nút 6.
 renderLayout();
-function pagePixels(){/* A4 render: enough pixels for crisp PDF while avoiding oversized raster pages. */
-  const dpi=state.per===1?180:(state.per<=4?165:150);
+function pagePixels(dpi=250){/* High-resolution A4 output; layout uses its original logical DPI. */
   const mmPerIn=25.4, a4w=state.orientation==='landscape'?297:210, a4h=state.orientation==='landscape'?210:297;
   return {W:Math.round(a4w/mmPerIn*dpi),H:Math.round(a4h/mmPerIn*dpi),dpi};
 }
-function jpegQuality(){/* More images = smaller cells, so excessive JPEG quality only inflates the PDF. */
-  return state.per===1?0.88:(state.per<=4?0.84:0.80);
+function jpegQuality(){/* Preserve fine inspection details at the default output quality. */
+  return 0.90;
 }
 function makeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function loadImage(f){return new Promise((r,j)=>{const im=new Image();im.onload=()=>r(im);im.onerror=j;im.src=URL.createObjectURL(f)})}
@@ -869,8 +868,8 @@ async function drawPage(group,pageItems,pageNo,groupPageNo,groupPages,groupStart
   // Trang cuối thiếu ảnh vẫn giữ nguyên số cột/hàng và đặt ảnh từ vị trí đầu tiên.
   // Ví dụ chọn 6 ảnh/trang (A4 dọc = 2x3): trang cuối có 2 ảnh sẽ nằm ở vị trí 1,2 của lưới 2x3.
   const numberBase=Number.isFinite(groupStartIndex)?groupStartIndex:0;
-  const landscape=state.orientation==='landscape',px=pagePixels(),W=px.W,H=px.H;
-  const c=makeCanvas(W,H),ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  const landscape=state.orientation==='landscape',px=pagePixels(),layoutPx=pagePixels(state.per===1?180:(state.per<=4?165:150)),W=layoutPx.W,H=layoutPx.H;
+  const c=makeCanvas(px.W,px.H),ctx=c.getContext('2d');ctx.scale(px.W/W,px.H/H);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
   const m=45,footer=70,showHeader=(groupPageNo===1),header=showHeader?135:0;
   if(showHeader){
     ctx.fillStyle='#00854a';ctx.fillRect(0,0,W,header);
@@ -926,6 +925,7 @@ function makePdfAt(canvases,dpi,quality){return {bytes:pdfBytesFromCanvases(resa
 async function buildAdaptivePdf(canvases,options={}){
   const tries=[
     {dpi:pagePixels().dpi,quality:jpegQuality()},
+    {dpi:225,quality:.88},{dpi:200,quality:.86},{dpi:180,quality:.84},{dpi:150,quality:.80},
     {dpi:120,quality:.72},
     {dpi:100,quality:.65},
     {dpi:85,quality:.58},
